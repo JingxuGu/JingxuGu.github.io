@@ -1,0 +1,172 @@
+[
+  {
+    "path": "bootstrap-icons/LICENSE",
+    "source": "https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/LICENSE.md",
+    "sha256": "767e730bab2dba06898f946c5845155652c1c713a8b1ee0bca35a2cf84c5c405"
+  },
+  {
+    "path": "bootstrap-icons/bootstrap-icons.css",
+    "source": "https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css",
+    "sha256": "3c325075337b768950583012228055ae392e384688d77ec5235e6ca88dcec6ef"
+  },
+  {
+    "path": "bootstrap-icons/fonts/bootstrap-icons.woff",
+    "source": "https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/fonts/bootstrap-icons.woff",
+    "sha256": "c3ae486bde8dd103f205800f2a87c178cb8838833d216a3ce70741c07cdf6233"
+  },
+  {
+    "path": "bootstrap-icons/fonts/bootstrap-icons.woff2",
+    "source": "https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/fonts/bootstrap-icons.woff2",
+    "sha256": "76506e128f2b47b7179f5037bd885a1674455ffeb6b5093cdb4c7eefbf436ce8"
+  },
+  {
+    "path": "fonts/151ae355673a29361ba9.ttf",
+    "source": "https://fonts.gstatic.com/s/newsreader/v26/cY9qfjOCX1hbuyalUrK49dLac06G1ZGsZBtoBCzBDXXD9JVF438wpojADA.ttf",
+    "sha256": "04188d5295f4e1100ce91a96b864f15b7af5be976e9fb9cc279af737be804272"
+  },
+  {
+    "path": "fonts/169730269f7b5b924878.ttf",
+    "source": "https://fonts.gstatic.com/s/kanit/v17/nKKZ-Go6G5tXcoaS.ttf",
+    "sha256": "0b101fdc1a77fb29137731819bf164b3e9b4da19b22a7b2295f0e233c53c486d"
+  },
+  {
+    "path": "fonts/16ee26b5e1d83de8195d.ttf",
+    "source": "https://fonts.gstatic.com/s/kanit/v17/nKKX-Go6G5tXcraQGwU.ttf",
+    "sha256": "3fe0ae6ba8135a5be6887e3828bb2c53406b067b3ef4490948210583b10c21d6"
+  },
+  {
+    "path": "fonts/198e69fa3d5cd768dfa1.ttf",
+    "source": "https://fonts.gstatic.com/s/mulish/v18/1Ptyg83HX_SGhgqO0yLcmjzUAuWexU1WwaA.ttf",
+    "sha256": "c97e11561506a43b899685506e54c13c278fc3418da186930f8c705dc63cdbd3"
+  },
+  {
+    "path": "fonts/1a64a7141855ec46d33d.ttf",
+    "source": "https://fonts.gstatic.com/s/mulish/v18/1Ptyg83HX_SGhgqO0yLcmjzUAuWexc1RwaA.ttf",
+    "sha256": "f01c187fdb64da0f760a085f08d97b84f211d7e7bc7800ae395aae69ef7fbf82"
+  },
+  {
+    "path": "fonts/23b1d005f31d90b61cd2.ttf",
+    "source": "https://fonts.gstatic.com/s/mulish/v18/1Ptwg83HX_SGhgqk2hAjQlW_mEuZ0FsSd-OvHg.ttf",
+    "sha256": "d29621051997a6085c102359b5e72c954f354daf03c841b70615ad9bba1a535a"
+  },
+  {
+    "path": "fonts/289d2aa8e0ed67315292.ttf",
+    "source": "https://fonts.gstatic.com/s/newsreader/v26/cY9kfjOCX1hbuyalUrK439vogqC9yFZCYg7oRZaLP4obnf7fTXglsMwoT-ZA.ttf",
+    "sha256": "a7a0a9114e29fbf6e83a339ed930d5d8ae69fe4217c34fdd95386d995929d6e8"
+  },
+  {
+    "path": "fonts/3208926ba69d6886481d.ttf",
+    "source": "https://fonts.gstatic.com/s/newsreader/v26/cY9qfjOCX1hbuyalUrK49dLac06G1ZGsZBtoBCzBDXXD9JVF438wSo_ADA.ttf",
+    "sha256": "68c4493c7c6c9aaff48defeeb6408e7ce705efc4c33363de4d9d6f5e07775064"
+  },
+  {
+    "path": "fonts/33e1f2853df3544dbb03.ttf",
+    "source": "https://fonts.gstatic.com/s/newsreader/v26/cY9qfjOCX1hbuyalUrK49dLac06G1ZGsZBtoBCzBDXXD9JVF438wn4jADA.ttf",
+    "sha256": "81d90be46eec4aefac9cf507352f96c4890dbbcb0f7a390091545c1df06f16c6"
+  },
+  {
+    "path": "fonts/3bde37e32c08fa6dbb31.ttf",
+    "source": "https://fonts.gstatic.com/s/mulish/v18/1Ptyg83HX_SGhgqO0yLcmjzUAuWexXRWwaA.ttf",
+    "sha256": "528a02bfa16072dedf3014b2c6eb5df7de54f984e313131c412f804da959ddff"
+  },
+  {
+    "path": "fonts/463b9785306ce85ececc.ttf",
+    "source": "https://fonts.gstatic.com/s/newsreader/v26/cY9kfjOCX1hbuyalUrK439vogqC9yFZCYg7oRZaLP4obnf7fTXglsMx2T-ZA.ttf",
+    "sha256": "7a9b671b0fd0fd3677da4b8daecb33928b3c49cf6d77a5d4cc049331f85dc409"
+  },
+  {
+    "path": "fonts/6fda6170844e09c29ac7.ttf",
+    "source": "https://fonts.gstatic.com/s/newsreader/v26/cY9qfjOCX1hbuyalUrK49dLac06G1ZGsZBtoBCzBDXXD9JVF438w-IjADA.ttf",
+    "sha256": "bb33c94519da1ac4b0a19646cba53acb5c98f478bddc8a6ff7054e08dc415e7a"
+  },
+  {
+    "path": "fonts/7b746e52d1dceca85bf2.ttf",
+    "source": "https://fonts.gstatic.com/s/newsreader/v26/cY9kfjOCX1hbuyalUrK439vogqC9yFZCYg7oRZaLP4obnf7fTXglsMyoSOZA.ttf",
+    "sha256": "3b6520d9392457bce653cb0da756604d5af4ee5c31552a353cfbc40711f066f6"
+  },
+  {
+    "path": "fonts/8ac133b313784f651b6e.ttf",
+    "source": "https://fonts.gstatic.com/s/mulish/v18/1Ptyg83HX_SGhgqO0yLcmjzUAuWexaFRwaA.ttf",
+    "sha256": "7b9f56ecf8b06bcd798a7800ac06b502e982afe668cb7fe61907c37efd35942d"
+  },
+  {
+    "path": "fonts/936e886cd9040ec6e07b.ttf",
+    "source": "https://fonts.gstatic.com/s/mulish/v18/1Ptwg83HX_SGhgqk2hAjQlW_mEuZ0FsSzuSvHg.ttf",
+    "sha256": "5f81e82f4eb6d2a9ba049ad9b79eaf2ab048a9dd070ab7d1898b6e1961f2e2b0"
+  },
+  {
+    "path": "fonts/af704c7604bd0547d593.ttf",
+    "source": "https://fonts.gstatic.com/s/mulish/v18/1Ptwg83HX_SGhgqk2hAjQlW_mEuZ0FsS9-SvHg.ttf",
+    "sha256": "bf67e23f289e9d02e1c626bf65f7a0b46cb1800e07d11a3790fc79e2108cd09e"
+  },
+  {
+    "path": "fonts/c26be72c2550b66f1f5a.ttf",
+    "source": "https://fonts.gstatic.com/s/newsreader/v26/cY9kfjOCX1hbuyalUrK439vogqC9yFZCYg7oRZaLP4obnf7fTXglsMzPSOZA.ttf",
+    "sha256": "a95a3d0708bc5f0b0b8c3e997b1295786cc74d44d41ea77483be8c8f0dac59bb"
+  },
+  {
+    "path": "fonts/c9a12dfcdb6c891db6d1.ttf",
+    "source": "https://fonts.gstatic.com/s/newsreader/v26/cY9kfjOCX1hbuyalUrK439vogqC9yFZCYg7oRZaLP4obnf7fTXglsMz2SOZA.ttf",
+    "sha256": "3a975c5d7533e6dafd1ba90a33a1c77cac1bab0dfcf411547128a353f2a8b85e"
+  },
+  {
+    "path": "fonts/d6c65600eb0149bc0e2d.ttf",
+    "source": "https://fonts.gstatic.com/s/newsreader/v26/cY9qfjOCX1hbuyalUrK49dLac06G1ZGsZBtoBCzBDXXD9JVF438weI_ADA.ttf",
+    "sha256": "b8f5e0a8bdd6a12c722ca5635d9da87e77ccbb2d0172112e34e00c4e55f2cd5a"
+  },
+  {
+    "path": "fonts/dfe936d7a3e5c58fb24b.ttf",
+    "source": "https://fonts.gstatic.com/s/newsreader/v26/cY9qfjOCX1hbuyalUrK49dLac06G1ZGsZBtoBCzBDXXD9JVF438wJo_ADA.ttf",
+    "sha256": "0ebe594e405b7849e52721b494cc260d26150c94baf8e7f6ad8f8c15f3af2788"
+  },
+  {
+    "path": "fonts/e365077394b3cd598cba.ttf",
+    "source": "https://fonts.gstatic.com/s/newsreader/v26/cY9kfjOCX1hbuyalUrK439vogqC9yFZCYg7oRZaLP4obnf7fTXglsMwaT-ZA.ttf",
+    "sha256": "5f4c8787a65ca5ec7595b8146c7366e436097aab682e5764db67177fb20584d3"
+  },
+  {
+    "path": "fonts/e6347687b3194390a929.ttf",
+    "source": "https://fonts.gstatic.com/s/mulish/v18/1Ptwg83HX_SGhgqk2hAjQlW_mEuZ0FsSG-OvHg.ttf",
+    "sha256": "aa633372854e2266d3e429b42d295b54fc04d8a80223ac45b1012eff40c78ccf"
+  },
+  {
+    "path": "fonts/f413cefda1a1091b2c03.ttf",
+    "source": "https://fonts.gstatic.com/s/newsreader/v26/cY9qfjOCX1hbuyalUrK49dLac06G1ZGsZBtoBCzBDXXD9JVF438w-I_ADA.ttf",
+    "sha256": "7c9245d90a8ba0cfa1fdd71fdac2351c35dce7d5c76f08ac1d10bf56e2b78781"
+  },
+  {
+    "path": "fonts/fef6470d1e970687dd4e.ttf",
+    "source": "https://fonts.gstatic.com/s/newsreader/v26/cY9kfjOCX1hbuyalUrK439vogqC9yFZCYg7oRZaLP4obnf7fTXglsMyoT-ZA.ttf",
+    "sha256": "514389ccda6106cad218aef4915f26ac0fe1d14aae75207713be2bf000d80e65"
+  },
+  {
+    "path": "fonts/fonts.css",
+    "source": "https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,400;1,400&family=Mulish:ital,wght@0,300;0,500;0,600;0,700;1,300;1,500;1,600;1,700&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap",
+    "sha256": "2c9595df8c1fbaaa4a10b1c11e3a3679fd9491858b82b8f46067932a522c0fa8"
+  },
+  {
+    "path": "fonts/kanit-OFL.txt",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/kanit/OFL.txt",
+    "sha256": "eb998cc5a685b240cdb46a0b5747e70334c8c57bbd7b1f6b044d75719358df67"
+  },
+  {
+    "path": "fonts/mulish-OFL.txt",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/mulish/OFL.txt",
+    "sha256": "097e9ac414d9251c8580c073a13f8899798c66db746de60662148789ca693f19"
+  },
+  {
+    "path": "fonts/newsreader-OFL.txt",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/newsreader/OFL.txt",
+    "sha256": "fdfad38143ec470553cae82a1e45320bdd1b9ec70415d37bd0171051d8a4ded8"
+  },
+  {
+    "path": "swup/LICENSE",
+    "source": "https://unpkg.com/swup@4.10.0/LICENSE",
+    "sha256": "8f683a9b50b1144c1292b956a4e447faa48960f1474b51bbaff84bba36c9dada"
+  },
+  {
+    "path": "swup/Swup.umd.js",
+    "source": "https://unpkg.com/swup@4.10.0/dist/Swup.umd.js",
+    "sha256": "fc010a639ff3fb48796fddccf52b9aafbb9cab188a5c5dc4ed9dd9579195aad8"
+  }
+]

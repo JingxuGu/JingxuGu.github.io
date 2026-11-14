@@ -1,5 +1,4 @@
 @import "./styles.css";
-@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap');
 
 /* ==================== THEME SYSTEM ==================== */
 /* 默认浅色模式 (Light Mode) */
@@ -212,6 +211,19 @@ main {
     transition: margin-left var(--transition-speed) cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s ease;
     background: var(--bg-primary);
     padding: 4rem 2rem;
+}
+
+.site-footer {
+    padding: 0.5rem 1rem;
+    text-align: center;
+    font-size: 0.8rem;
+    line-height: 1.8;
+    color: var(--text-secondary);
+}
+
+.site-footer a {
+    color: inherit;
+    overflow-wrap: anywhere;
 }
 
 /* 移动端顶部标题导航栏 */

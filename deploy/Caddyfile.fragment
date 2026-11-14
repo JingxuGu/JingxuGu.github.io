@@ -1,0 +1,6 @@
+# Append to the existing gateway Caddyfile after validating the backend.
+# The gateway must share chargemeal_default with personal-site-web.
+jingxugu.com, www.jingxugu.com {
+    encode zstd gzip
+    reverse_proxy personal-site-web:80
+}

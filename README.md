@@ -20,6 +20,8 @@ assets/
 static/
   css/                  # Stylesheets
   js/                   # Scripts and bundled libraries
+  vendor/               # Self-hosted fonts, icons and page transitions
+deploy/                 # Tencent deployment configuration and instructions
 ```
 
 Edit page content in `md/<section>.md`; shared text is in `md/config.yml`.
@@ -33,6 +35,9 @@ Use root-relative asset paths such as `/assets/photos/photo.jpeg` and
 
 To preview locally, run `python3 -m http.server 8000` from the repository root
 and open [the homepage](http://localhost:8000/).
+
+Tencent hosting and update instructions are in [deploy/README.md](deploy/README.md).
+GitHub can remain the source repository when the site is hosted on Tencent.
 
 ## Adding project media
 
