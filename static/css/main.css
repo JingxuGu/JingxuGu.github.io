@@ -90,6 +90,7 @@ body {
 
 /* 侧边栏布局 */
 .sidebar {
+    overflow-y: auto;
     position: fixed;
     top: 0;
     left: 0;
@@ -202,6 +203,11 @@ body {
 
 .sidebar-footer a:hover {
     color: #ffffff;
+}
+
+.sidebar-icp {
+    margin-top: 0.65rem;
+    line-height: 1.6;
 }
 
 /* 主内容包裹区 */
