@@ -29,6 +29,9 @@ Use `### YYYY-MM-DD` headings for dates on all section timelines; month-only
 dates such as `### 2026.06` are also supported.
 Project images and videos show an English loading indicator until ready,
 or an error message if the resource cannot be loaded.
+Internal navigation preloads the five section pages and their Markdown text
+in memory. Sidebar selection responds on click; the current content stays
+visible while a destination loads. Reload the browser to fetch published edits.
 Section URLs use `/pages/<section>/`; the homepage stays at `/`.
 Use root-relative asset paths such as `/assets/photos/photo.jpeg` and
 `/assets/media/yolo26.mp4` so links work from every section page.

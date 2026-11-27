@@ -58,33 +58,43 @@ function initializeProjectMedia(root) {
     });
 }
 
-// 加载并渲染页面内容 (YAML 静态配置 + 按需 Markdown 渲染)
-// 升级为返回包含所有并行拉取请求的 Promise.all，使得 Swup 能够在内容重排渲染完毕后才开启淡入动画
-function loadPageContent() {
-    const promises = [];
+// Cache text and in-flight requests for this tab; a reload gets fresh content.
+const textRequests = new Map();
+const pageSections = new Map([
+    ['/', 'home'], ['/pages/news/', 'news'], ['/pages/publications/', 'publications'],
+    ['/pages/project/', 'project'], ['/pages/awards/', 'awards']
+]);
 
-    // 1. 读取全局 YAML 配置
-    const yamlPromise = fetch(content_dir + config_file)
-        .then(response => response.text())
-        .then(text => {
-            const yml = jsyaml.load(text);
-            Object.keys(yml).forEach(key => {
-                // 更新页面所有匹配 id 的元素内容
-                const els = document.querySelectorAll('#' + key);
-                els.forEach(el => {
-                    el.innerHTML = yml[key];
-                });
-            });
-            // 动态更新页面浏览器标题
-            if (yml.title) {
-                document.title = yml.title;
-            }
+function readText(path) {
+    if (textRequests.has(path)) return textRequests.get(path);
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 8000);
+    const request = fetch(path, {signal: controller.signal})
+        .then(response => {
+            if (!response.ok) throw new Error(`HTTP ${response.status}: ${path}`);
+            return response.text();
         })
-        .catch(error => console.error('Error loading config:', error));
+        .catch(error => {
+            textRequests.delete(path);
+            throw error;
+        })
+        .finally(() => clearTimeout(timeout));
+    textRequests.set(path, request);
+    return request;
+}
 
-    promises.push(yamlPromise);
+function contentForPage(path) {
+    const name = pageSections.get(new URL(path, window.location.href).pathname.replace(/index\.html$/, ''));
+    return Promise.all([
+        readText(content_dir + config_file),
+        ...(name ? [readText(content_dir + name + '.md')] : [])
+    ]);
+}
 
-    // 2. 按需渲染 Markdown (只读取当前页面中真实存在的 DOM 容器)
+let markdownConfigured = false;
+function configureMarkdown() {
+    if (markdownConfigured) return;
+    markdownConfigured = true;
     marked.use({
         mangle: false,
         headerIds: false,
@@ -124,37 +134,79 @@ function loadPageContent() {
             }
         }
     });
+}
+
+function loadPageContent() {
+    configureMarkdown();
+    const promises = [readText(content_dir + config_file)
+        .then(text => {
+            const config = jsyaml.load(text);
+            Object.keys(config).forEach(key => {
+                document.querySelectorAll('#' + key).forEach(el => { el.innerHTML = config[key]; });
+            });
+            if (config.title) document.title = config.title;
+        })
+        .catch(error => console.error('Error loading config:', error))];
+
     section_names.forEach(name => {
         const el = document.getElementById(name + '-md');
-        if (el) {
-            const mdPromise = fetch(content_dir + name + '.md')
-                .then(response => response.text())
-                .then(markdown => {
-                    const html = marked.parse(markdown);
-                    el.innerHTML = html;
-                    initializeProjectMedia(el);
-
-                    // markdown 加载完毕后，触发 MathJax 数学公式排版
-                    if (window.MathJax && MathJax.typeset) {
-                        MathJax.typeset();
-                    }
-                })
-                .catch(error => console.error(`Error loading markdown (${name}):`, error));
-
-            promises.push(mdPromise);
-        }
+        if (!el) return;
+        promises.push(readText(content_dir + name + '.md')
+            .then(markdown => {
+                if (window.MathJax?.typesetClear) MathJax.typesetClear([el]);
+                el.innerHTML = marked.parse(markdown);
+                initializeProjectMedia(el);
+                if (window.MathJax?.typeset) MathJax.typeset([el]);
+            })
+            .catch(error => {
+                el.innerHTML = '<p role="alert">Unable to load content. Please reload this page.</p>';
+                console.error(`Error loading markdown (${name}):`, error);
+            }));
     });
-
     return Promise.all(promises);
 }
 
+function warmNavigation(swup) {
+    const prefetch = path => {
+        const html = swup.cache.has(path) ? Promise.resolve() : readText(path).then(html => {
+            if (html.includes('id="swup"')) swup.cache.set(path, {url: path, html});
+        });
+        return Promise.all([html, contentForPage(path)]).catch(() => {});
+    };
+    document.querySelectorAll('#sidebarNav .nav-link').forEach(link => {
+        const url = new URL(link.href);
+        if (url.origin !== window.location.origin || !pageSections.has(url.pathname)) return;
+        const warm = () => { void prefetch(url.pathname); };
+        link.addEventListener('pointerenter', warm, {passive: true});
+        link.addEventListener('focus', warm);
+        link.addEventListener('touchstart', warm, {passive: true});
+    });
+    const warmAll = () => { pageSections.forEach((name, path) => { void prefetch(path); }); };
+    if ('requestIdleCallback' in window) window.requestIdleCallback(warmAll, {timeout: 1000});
+    else setTimeout(warmAll, 250);
+}
+
+// Update selection in the click event itself, before Swup's async lifecycle.
+function initNavigationFeedback() {
+    document.querySelectorAll('#sidebarNav .nav-link').forEach(link => {
+        link.addEventListener('click', event => {
+            if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            if (link.target === '_blank' || link.hasAttribute('download')) return;
+            const url = new URL(link.href);
+            if (url.origin !== window.location.origin || !pageSections.has(url.pathname)) return;
+            highlightActiveLink(url.pathname);
+            handleScroll();
+        });
+    });
+}
+
 // 高亮侧栏对应的当前导航链接
-function highlightActiveLink() {
-    const currentPath = window.location.pathname;
+function highlightActiveLink(currentPath = window.location.pathname) {
     const navLinks = document.querySelectorAll('#sidebarNav .nav-link');
 
     navLinks.forEach(link => {
         link.classList.remove('active');
+        link.removeAttribute('aria-current');
         const href = link.getAttribute('href');
         if (!href) return;
 
@@ -165,6 +217,7 @@ function highlightActiveLink() {
 
         if (cleanHref === cleanPath) {
             link.classList.add('active');
+            link.setAttribute('aria-current', 'page');
         }
     });
 }
@@ -269,7 +322,7 @@ function handleScroll() {
 // 页面初次载入
 window.addEventListener('DOMContentLoaded', () => {
     // 渲染本页内容与链接高亮
-    loadPageContent();
+    const initialContent = loadPageContent();
     highlightActiveLink();
 
     // 初始化移动端顶部小标题
@@ -277,6 +330,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
     // 绑定移动端抽屉事件
     initMobileMenu();
+    initNavigationFeedback();
 
     // 绑定主题切换事件
     setupThemeToggleListeners();
@@ -287,15 +341,34 @@ window.addEventListener('DOMContentLoaded', () => {
 
     // 初始化 Swup 局部路由刷新
     try {
-        const swup = new Swup();
+        const swup = new Swup({animationSelector: '#swup', timeout: 8000});
+        let renderedPath = window.location.pathname;
 
-        // 绑定 Swup 过渡周期钩子：每次页面替换 DOM 完成后重新拉取 markdown 并重新高亮导航栏
-        // 使用 async/await 挂起生命周期，等数据拉取并重排重绘完毕后再执行 fade-in 过渡，防止 Reflow 掐断动画
-        swup.hooks.on('content:replace', async () => {
-            await loadPageContent();
-            highlightActiveLink();
-            handleScroll(); // 导航切换后，立即刷新小标题状态
+        swup.hooks.on('visit:start', visit => {
+            highlightActiveLink(new URL(visit.to.url, window.location.href).pathname);
+            handleScroll();
+            document.getElementById('swup')?.setAttribute('aria-busy', 'true');
+            // Start Markdown alongside the HTML request, not after replacing the page.
+            void contentForPage(visit.to.url).catch(() => {});
         });
+        swup.hooks.before('content:replace', visit => contentForPage(visit.to.url).catch(() => {}));
+        swup.hooks.on('content:replace', async () => {
+            highlightActiveLink();
+            await loadPageContent();
+            renderedPath = window.location.pathname;
+            handleScroll();
+        });
+        swup.hooks.on('visit:end', () => {
+            document.getElementById('swup')?.removeAttribute('aria-busy');
+        });
+        const restoreNavigation = () => {
+            highlightActiveLink(renderedPath);
+            document.getElementById('swup')?.removeAttribute('aria-busy');
+            handleScroll();
+        };
+        swup.hooks.on('visit:fail', restoreNavigation);
+        swup.hooks.on('visit:abort', restoreNavigation);
+        void initialContent.then(() => warmNavigation(swup));
     } catch (e) {
         console.error('Swup initialization skipped or failed:', e);
     }
