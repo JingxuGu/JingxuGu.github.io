@@ -47,7 +47,7 @@ function listitem(text) {
     if (!media) return '<li>' + text + '</li>';
     const video = /^<video/i.test(media[0]);
     const tag = video ? media[0].replace(/<video\b[^>]*>/i, open =>
-        open.replace(/\s(?:controls|preload)(?:="[^"]*")?/gi, '')
+        open.replace(/\spreload(?:="[^"]*")?/gi, '')
             .replace(/>$/, ' muted playsinline autoplay loop preload="metadata" disablepictureinpicture>')) : media[0];
     return '<li class="project-item"><div class="project-text">' + text.replace(media[0], '') +
         '</div><div class="project-image-container">' +
@@ -91,7 +91,7 @@ for (const [section, icon] of Object.entries(sections)) {
     const html = layout.replace(/\{\{([\w-]+)\}\}/g, (_, key) => {
         if (values[key] == null) throw new Error('Missing template value: ' + key);
         return values[key];
-    }).replace(/(?<![\w-])(src|href)="\/((?:static|assets)\/[^"]+\.(?:css|js|webp|png|jpe?g|svg|avif|gif))"/g,
+    }).replace(/(?<![\w-])(src|href|poster)="\/((?:static|assets)\/[^"]+\.(?:css|js|webp|png|jpe?g|svg|avif|gif))"/g,
         (_, attr, file) => attr + '="' + version(file) + '"');
     write(icon ? 'pages/' + section + '/index.html' : 'index.html', html);
 }

@@ -8,4 +8,4 @@ Top 8, RoboMaster University League, Jiangsu Regional
 
 ### 2023.03
 
-Second Prize, NOI Spring Test
+Second Prize, NOI (National Olympiad in Informatics) Spring Test

@@ -17,10 +17,13 @@ function initializeProjectMedia(root) {
         const statusText = container.querySelector('.media-status-text');
         if (!media || !status || !statusText) return;
 
-        container.classList.add('is-loading');
-        container.setAttribute('aria-busy', 'true');
-        status.hidden = false;
         const isVideo = media.tagName.toLowerCase() === 'video';
+        // A native video poster is visible before loadeddata. Don't cover it with the spinner.
+        if (!isVideo || !media.poster) {
+            container.classList.add('is-loading');
+            status.hidden = false;
+        }
+        container.setAttribute('aria-busy', 'true');
         const finish = failed => {
             container.classList.remove('is-loading');
             container.classList.toggle('is-error', failed);

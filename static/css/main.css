@@ -155,6 +155,7 @@ body {
 .sidebar .nav-link {
     display: flex;
     align-items: center;
+    gap: 0.5rem;
     min-height: 44px;
     padding: 0.65rem 1rem;
     color: var(--sidebar-text);
@@ -169,6 +170,11 @@ body {
 .sidebar .nav-link:hover {
     color: var(--sidebar-text-active);
     background: var(--accent-hover);
+}
+
+.sidebar .nav-link .bi-box-arrow-up-right {
+    line-height: 1;
+    font-size: 0.95em;
 }
 
 .sidebar .nav-link.active {
@@ -738,7 +744,6 @@ html[data-theme="dark"] pre {
     border: none !important;
     box-shadow: none !important;
     background-color: transparent !important;
-    pointer-events: none !important;
 }
 
 .project-image-container img:hover {
@@ -781,6 +786,24 @@ html[data-theme="dark"] pre {
         max-width: 420px !important;
         height: auto !important;
     }
+}
+
+/* Leave fine detection labels readable and the player controls accessible. */
+.project-item:has(video[controls]) {
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.project-item:has(video[controls]) > .project-text,
+.project-image-container:has(video[controls]) {
+    flex: none !important;
+    width: 100%;
+    max-width: 100%;
+}
+
+.project-image-container video[controls] {
+    max-width: 100% !important;
+    object-fit: contain;
 }
 
 /* Respect reduced motion across navigation, media, and theme controls. */

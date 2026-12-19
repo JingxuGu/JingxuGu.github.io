@@ -29,11 +29,21 @@ both run the build automatically. The Tencent server itself needs no Node runtim
 - ![Project photo](/assets/photos/example.webp) **Title**\
   Description.
 
-- <video src="/assets/media/example.mp4"></video> **Title**\
+- <video src="/assets/media/example.mp4" poster="/assets/photos/example.webp" controls></video> **Title**\
   Description.
 ```
 
 ## Assets
+
+The RoboMaster demo keeps the full 1920×1080 frame. The web copy uses
+Fast Start and gives extra encoding quality to the labels and Jetson board.
+The original is only requested when the visitor opens its separate link.
+To regenerate the web version and poster from the original:
+
+```sh
+ffmpeg -i assets/media/yolo26.mp4 -vf "addroi=x=624:y=180:w=624:h=336:qoffset=-0.19,addroi=x=560:y=624:w=784:h=456:qoffset=-0.1" -an -c:v libx264 -preset slow -threads 8 -crf 22 -maxrate 3300k -bufsize 3600k -pix_fmt yuv420p -movflags +faststart assets/media/yolo26-1080p.mp4
+ffmpeg -ss 1.3 -i assets/media/yolo26.mp4 -frames:v 1 -c:v libwebp -quality 88 -compression_level 6 assets/photos/yolo26-1080p.webp
+```
 
 Edit source files, never fingerprinted files in `dist/`. Keep the stable
 `assets/pdf/cv_en.pdf` URL when updating the CV. The avatar and favicon
