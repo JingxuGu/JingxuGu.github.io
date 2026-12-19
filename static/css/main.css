@@ -331,6 +331,20 @@ section .main-body {
 
 section .main-body p { margin-bottom: 1.25rem; }
 
+/* Follow the text on each line and leave timeline dates unmarked. */
+.main-body :is(h2, h3, h4, h5, h6):not(.timeline > h3) > span {
+    padding-inline: 0.12em;
+    margin-inline: -0.12em;
+    background: linear-gradient(var(--highlight-color), var(--highlight-color))
+        left 0 bottom 0.1em / 100% 0.36em no-repeat;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+
+.main-body h4 > span > a:not(:hover) {
+    text-decoration: none;
+}
+
 /* Shared date markers for publications, awards, news, and projects. */
 .main-body.timeline {
     --timeline-gutter: 2rem;

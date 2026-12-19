@@ -1,6 +1,6 @@
 ### 2026.10
 
-**[Improving Fine-Grained Manipulation through Demonstration Expansion and Execution Design](https://arxiv.org/abs/2610.40430)**
+#### [Improving Fine-Grained Manipulation through Demonstration Expansion and Execution Design](https://arxiv.org/abs/2610.40430)
 
 **Jingxu Gu**, [Dongze Lian](https://dongzelian.com/)
 

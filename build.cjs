@@ -57,7 +57,12 @@ function listitem(text) {
         tag + '</div></li>';
 }
 
-marked.use({ mangle: false, headerIds: false, renderer: { listitem } });
+// Keep each heading block-level, with an inline span for the marker on wrapped lines.
+function heading(text, level) {
+    return `<h${level}><span>${text}</span></h${level}>\n`;
+}
+
+marked.use({ mangle: false, headerIds: false, renderer: { listitem, heading } });
 
 // Keep TeX backslashes, underscores and asterisks out of Markdown's inline parser.
 const delimiters = /\$\$|\\\(|\\\[|\$(?=\S)|\\begin\{(?:equation|align|gather|multline)\*?\}/;
