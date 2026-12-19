@@ -18,7 +18,9 @@ ChargeMeal's existing routes remain in place.
 
 ## Publish an update
 
-From the repository root, after verifying the local files:
+Use Node.js 20+ and Python 3 on the publishing machine. The script builds
+a fresh temporary output directory and only packages the rendered site.
+After previewing the site locally, run from the repository root:
 
 ```sh
 python3 deploy/deploy.py tencent
@@ -57,8 +59,10 @@ site's block and shared-network connectivity as well.
 Fonts, Bootstrap Icons 1.5.0, Swup 4.10.0, and MathJax are self-hosted.
 `static/vendor/sources.json` records the downloaded sources and hashes;
 adjacent license files preserve upstream notices.
-HTML, Markdown, configuration and application scripts are revalidated on
-requests. Media and vendor files may be cached for one hour.
+Nginx revalidates HTML and stable document URLs (including the CV). Assets
+with a 16-digit hexadecimal content fingerprint are immutable for one year.
+Video URLs are cached for one hour. Markdown, YAML, source fonts and the original
+portrait are not included. GitHub Pages manages its own HTTP cache headers.
 
 ## Roll back static files
 

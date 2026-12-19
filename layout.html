@@ -6,8 +6,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
     <meta name="description" content="" />
     <meta name="author" content="" />
-    <title id="title"></title>
-    <link rel="icon" type="image/x-icon" href="/assets/hat.ico" />
+    <title>{{title}}</title>
+    <script>
+        try {
+            document.documentElement.dataset.theme = localStorage.getItem('theme') ||
+                (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        } catch {}
+    </script>
+    <link rel="icon" type="image/png" href="/assets/hat.png" />
     <!-- Self-hosted icons and fonts -->
     <link href="/static/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet" />
     <link href="/static/vendor/fonts/fonts.css" rel="stylesheet" />
@@ -20,7 +26,7 @@
 <body>
     <!-- Mobile Sticky Top Header -->
     <div class="mobile-header d-lg-none">
-        <a class="mobile-brand" href="/">Jingxu Gu ⌈谷景旭⌋</a>
+        <a class="mobile-brand" href="/">{{page-top-title}}</a>
         <div class="mobile-header-actions">
             <button class="mobile-menu-toggle" id="menuToggle" aria-label="Toggle navigation">
                 <i class="bi bi-list"></i>
@@ -32,9 +38,9 @@
     <!-- Left Sidebar Navigation -->
     <nav class="sidebar" id="sidebarNav">
         <div class="sidebar-brand">
-            <img class="avatar shadow" src="/assets/photos/photo.jpeg" alt="Jingxu Gu">
-            <h1 id="page-top-title"></h1>
-            <p id="top-section-bg-text"></p>
+            <img class="avatar shadow" src="/assets/photos/avatar.webp" width="480" height="560" decoding="async" alt="Jingxu Gu">
+            <h1 id="page-top-title">{{page-top-title}}</h1>
+            <p id="top-section-bg-text">{{top-section-bg-text}}</p>
         </div>
         <ul class="nav-links">
             <li class="nav-item">
@@ -67,7 +73,7 @@
                     <span class="theme-toggle-text">LIGHT MODE</span>
                 </button>
             </div>
-            <div id="copyright-text" class="mb-2"></div>
+            <div id="copyright-text" class="mb-2">{{copyright-text}}</div>
             <div class="small">
                 <a id="github-link" href="https://github.com/JingxuGu">GitHub</a>
                 <span class="mx-1">&middot;</span>
@@ -85,13 +91,12 @@
 
     <!-- Main Content Area with Swup Transition Container -->
     <main id="swup" class="transition-fade">
-        <!-- Publications Section -->
-        <section class="bg-gradient-primary-to-secondary-light" id="publications">
+        <section class="bg-gradient-primary-to-secondary-{{background}}" id="{{section}}">
             <div class="container px-4">
                 <header>
-                    <h2 id="publications-subtitle"><i class="bi bi-file-text-fill"></i>&nbsp;PUBLICATIONS</h2>
+                    <h2 id="{{section}}-subtitle">{{heading}}</h2>
                 </header>
-                <div class="main-body timeline" id="publications-md"></div>
+                <div class="main-body{{timeline}}" id="{{section}}-md"{{math}}>{{content}}</div>
             </div>
         </section>
         <footer class="site-footer d-lg-none">
@@ -99,24 +104,8 @@
         </footer>
     </main>
 
-    <!-- Bootstrap core JS-->
-    <script type="text/javascript" src="/static/js/bootstrap.bundle.min.js"></script>
-    <script type="text/javascript" src="/static/js/marked.min.js"></script>
-    <script>
-        MathJax = {
-            tex: { inlineMath: [['$', '$']] }
-        };
-    </script>
-    <script type="text/javascript" id="MathJax-script"
-        src="/static/js/tex-svg.js"></script>
-    <script type="text/javascript" src="/static/js/js-yaml.min.js"></script>
-
-    <!-- Self-hosted page transitions -->
-    <script src="/static/vendor/swup/Swup.umd.js"></script>
-
-    <!-- Core JS-->
-    <script type="text/javascript" src="/static/js/scripts.js"></script>
-
+    <script defer src="/static/vendor/swup/Swup.umd.js"></script>
+    <script defer src="/static/js/scripts.js"></script>
 </body>
 
 </html>

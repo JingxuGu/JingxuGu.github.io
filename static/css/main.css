@@ -1,5 +1,3 @@
-@import "./styles.css";
-
 /* Shared geometry and materials for the floating interface. */
 :root {
     --radius: 24px;

@@ -1,17 +1,3 @@
-
-
-// ==================== THEME SYSTEM INITIALIZATION ====================
-// 立即执行：获取本地缓存的主题或系统首选主题并设置为 data-theme 属性，防止白屏闪烁
-(function initTheme() {
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme) {
-        document.documentElement.setAttribute('data-theme', savedTheme);
-    } else {
-        const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        document.documentElement.setAttribute('data-theme', systemPrefersDark ? 'dark' : 'light');
-    }
-})();
-
 // 监听系统级主题偏好改变并智能自适应同步
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
     if (!localStorage.getItem('theme')) {
@@ -23,10 +9,6 @@ window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', eve
     }
 });
 
-const content_dir = '/md/';
-const config_file = 'config.yml';
-const section_names = ['home', 'news', 'publications', 'awards', 'project', 'CV'];
-
 // Media loads independently so page navigation can finish while downloads continue.
 function initializeProjectMedia(root) {
     root.querySelectorAll('.project-image-container').forEach(container => {
@@ -35,6 +17,9 @@ function initializeProjectMedia(root) {
         const statusText = container.querySelector('.media-status-text');
         if (!media || !status || !statusText) return;
 
+        container.classList.add('is-loading');
+        container.setAttribute('aria-busy', 'true');
+        status.hidden = false;
         const isVideo = media.tagName.toLowerCase() === 'video';
         const finish = failed => {
             container.classList.remove('is-loading');
@@ -58,132 +43,36 @@ function initializeProjectMedia(root) {
     });
 }
 
-// Cache text and in-flight requests for this tab; a reload gets fresh content.
-const textRequests = new Map();
-const pageSections = new Map([
-    ['/', 'home'], ['/pages/news/', 'news'], ['/pages/publications/', 'publications'],
-    ['/pages/project/', 'project'], ['/pages/awards/', 'awards']
-]);
+// Only pages containing TeX get a data-math-src attribute from the build.
+let mathReady;
+let typesetting = Promise.resolve();
+function enhancePage() {
+    const root = document.querySelector('#swup .main-body');
+    if (!root) return;
+    initializeProjectMedia(root);
+    if (!root.dataset.mathSrc) return;
 
-function readText(path) {
-    if (textRequests.has(path)) return textRequests.get(path);
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 8000);
-    const request = fetch(path, {signal: controller.signal})
-        .then(response => {
-            if (!response.ok) throw new Error(`HTTP ${response.status}: ${path}`);
-            return response.text();
-        })
-        .catch(error => {
-            textRequests.delete(path);
+    if (!mathReady) {
+        window.MathJax = {
+            tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+            startup: { typeset: false }
+        };
+        mathReady = new Promise((resolve, reject) => {
+            const script = document.createElement('script');
+            script.async = true;
+            script.src = root.dataset.mathSrc;
+            script.onload = () => resolve(window.MathJax.startup.promise);
+            script.onerror = reject;
+            document.head.append(script);
+        }).catch(error => {
+            mathReady = null;
             throw error;
-        })
-        .finally(() => clearTimeout(timeout));
-    textRequests.set(path, request);
-    return request;
-}
-
-function contentForPage(path) {
-    const name = pageSections.get(new URL(path, window.location.href).pathname.replace(/index\.html$/, ''));
-    return Promise.all([
-        readText(content_dir + config_file),
-        ...(name ? [readText(content_dir + name + '.md')] : [])
-    ]);
-}
-
-let markdownConfigured = false;
-function configureMarkdown() {
-    if (markdownConfigured) return;
-    markdownConfigured = true;
-    marked.use({
-        mangle: false,
-        headerIds: false,
-        renderer: {
-            listitem(text) {
-                // Check if the list item has an <img> or <video> tag
-                const tempDiv = document.createElement('div');
-                tempDiv.innerHTML = text;
-                const mediaEl = tempDiv.querySelector('img, video');
-                if (mediaEl) {
-                    mediaEl.remove();
-                    const restOfHtml = tempDiv.innerHTML;
-
-                    // Ensure video tags have autoplay, loop, and muted properties (seamless background integration)
-                    if (mediaEl.tagName.toLowerCase() === 'video') {
-                        mediaEl.removeAttribute('controls');
-                        mediaEl.setAttribute('autoplay', '');
-                        mediaEl.setAttribute('loop', '');
-                        mediaEl.setAttribute('muted', '');
-                        mediaEl.setAttribute('playsinline', '');
-                        mediaEl.setAttribute('preload', 'auto');
-                        mediaEl.setAttribute('disablePictureInPicture', '');
-                    }
-
-                    return `<li class="project-item">
-    <div class="project-text">${restOfHtml}</div>
-    <div class="project-image-container is-loading" aria-busy="true">
-        <div class="media-status" role="status" aria-live="polite">
-            <span class="media-spinner" aria-hidden="true"></span>
-            <span class="media-status-text">Loading ${mediaEl.tagName.toLowerCase() === 'video' ? 'video' : 'image'}…</span>
-        </div>
-        ${mediaEl.outerHTML}
-    </div>
-</li>`;
-                }
-                return `<li>${text}</li>`;
-            }
-        }
-    });
-}
-
-function loadPageContent() {
-    configureMarkdown();
-    const promises = [readText(content_dir + config_file)
-        .then(text => {
-            const config = jsyaml.load(text);
-            Object.keys(config).forEach(key => {
-                document.querySelectorAll('#' + key).forEach(el => { el.innerHTML = config[key]; });
-            });
-            if (config.title) document.title = config.title;
-        })
-        .catch(error => console.error('Error loading config:', error))];
-
-    section_names.forEach(name => {
-        const el = document.getElementById(name + '-md');
-        if (!el) return;
-        promises.push(readText(content_dir + name + '.md')
-            .then(markdown => {
-                if (window.MathJax?.typesetClear) MathJax.typesetClear([el]);
-                el.innerHTML = marked.parse(markdown);
-                initializeProjectMedia(el);
-                if (window.MathJax?.typeset) MathJax.typeset([el]);
-            })
-            .catch(error => {
-                el.innerHTML = '<p role="alert">Unable to load content. Please reload this page.</p>';
-                console.error(`Error loading markdown (${name}):`, error);
-            }));
-    });
-    return Promise.all(promises);
-}
-
-function warmNavigation(swup) {
-    const prefetch = path => {
-        const html = swup.cache.has(path) ? Promise.resolve() : readText(path).then(html => {
-            if (html.includes('id="swup"')) swup.cache.set(path, {url: path, html});
         });
-        return Promise.all([html, contentForPage(path)]).catch(() => {});
-    };
-    document.querySelectorAll('#sidebarNav .nav-link').forEach(link => {
-        const url = new URL(link.href);
-        if (url.origin !== window.location.origin || !pageSections.has(url.pathname)) return;
-        const warm = () => { void prefetch(url.pathname); };
-        link.addEventListener('pointerenter', warm, {passive: true});
-        link.addEventListener('focus', warm);
-        link.addEventListener('touchstart', warm, {passive: true});
-    });
-    const warmAll = () => { pageSections.forEach((name, path) => { void prefetch(path); }); };
-    if ('requestIdleCallback' in window) window.requestIdleCallback(warmAll, {timeout: 1000});
-    else setTimeout(warmAll, 250);
+    }
+    // Swup can replace the page during the download. Never delay navigation.
+    typesetting = Promise.all([typesetting, mathReady]).then(() => {
+        if (root.isConnected) return window.MathJax.typesetPromise([root]);
+    }).catch(error => console.warn('Math typesetting failed:', error));
 }
 
 // Update selection in the click event itself, before Swup's async lifecycle.
@@ -193,7 +82,7 @@ function initNavigationFeedback() {
             if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
             if (link.target === '_blank' || link.hasAttribute('download')) return;
             const url = new URL(link.href);
-            if (url.origin !== window.location.origin || !pageSections.has(url.pathname)) return;
+            if (url.origin !== window.location.origin) return;
             highlightActiveLink(url.pathname);
             handleScroll();
         });
@@ -321,8 +210,7 @@ function handleScroll() {
 
 // 页面初次载入
 window.addEventListener('DOMContentLoaded', () => {
-    // 渲染本页内容与链接高亮
-    const initialContent = loadPageContent();
+    enhancePage();
     highlightActiveLink();
 
     // 初始化移动端顶部小标题
@@ -348,13 +236,14 @@ window.addEventListener('DOMContentLoaded', () => {
             highlightActiveLink(new URL(visit.to.url, window.location.href).pathname);
             handleScroll();
             document.getElementById('swup')?.setAttribute('aria-busy', 'true');
-            // Start Markdown alongside the HTML request, not after replacing the page.
-            void contentForPage(visit.to.url).catch(() => {});
         });
-        swup.hooks.before('content:replace', visit => contentForPage(visit.to.url).catch(() => {}));
-        swup.hooks.on('content:replace', async () => {
+        swup.hooks.before('content:replace', () => {
+            const current = document.querySelector('#swup [data-math-src]');
+            if (current) window.MathJax?.typesetClear?.([current]);
+        });
+        swup.hooks.on('content:replace', () => {
             highlightActiveLink();
-            await loadPageContent();
+            enhancePage();
             renderedPath = window.location.pathname;
             handleScroll();
         });
@@ -368,7 +257,6 @@ window.addEventListener('DOMContentLoaded', () => {
         };
         swup.hooks.on('visit:fail', restoreNavigation);
         swup.hooks.on('visit:abort', restoreNavigation);
-        void initialContent.then(() => warmNavigation(swup));
     } catch (e) {
         console.error('Swup initialization skipped or failed:', e);
     }

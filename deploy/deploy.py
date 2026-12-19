@@ -20,10 +20,12 @@ def keep(info):
     return None if info.name.endswith('/.DS_Store') or Path(info.name).name.startswith('._') else info
 
 with tempfile.TemporaryDirectory(prefix='personal-site-') as tmp:
+    site = Path(tmp) / 'dist'
+    run(['node', str(root / 'build.cjs'), str(site)])
     archive = Path(tmp) / 'site.tar.gz'
     with tarfile.open(archive, 'w:gz') as tar:
-        for name in ('index.html', 'pages', 'md', 'assets', 'static', 'LICENSE'):
-            tar.add(root / name, arcname=name, filter=keep)
+        for name in ('index.html', 'pages', 'assets', 'static', 'LICENSE'):
+            tar.add(site / name, arcname=name, filter=keep)
     remote_archive = f'/tmp/personal-site-{release}.tar.gz'
     remote_config = f'/tmp/personal-site-{release}.nginx.conf'
     run(['scp', str(archive), f'{host}:{remote_archive}'])
@@ -61,4 +63,5 @@ curl --fail --silent --show-error --retry 3 --retry-connrefused http://127.0.0.1
 rm "/tmp/personal-site-$release.tar.gz" "/tmp/personal-site-$release.nginx.conf"
 printf 'Published release %s at %s/current\n' "$release" "$base"
 '''
-    run(ssh + ['bash -se -- ' + shlex.quote(release)], input=script, text=True)
+    # Send LF verbatim: Windows text-mode pipes would insert CR before each LF.
+    run(ssh + ['bash -se -- ' + shlex.quote(release)], input=script.encode('utf-8'))

@@ -1,59 +1,52 @@
-# Academic Personal site of Jingxu Gu
+# Jingxu Gu’s academic website
 
-## Automatically typeset with markdown
+## Build and preview
 
-## Directory layout
+Use Node.js 20+ (CI uses 22). The Markdown and YAML parsers are vendored.
+No package installation or font download is needed.
 
-```text
-index.html              # Homepage
-pages/                  # Section pages, each with its own index.html
-  awards/
-  news/
-  project/
-  publications/
-md/                     # Markdown content and site configuration
-assets/
-  hat.ico               # Site icon
-  media/                # Videos and other media
-  photos/               # Profile and content images
-  pdf/                  # CV and publication PDFs
-static/
-  css/                  # Stylesheets
-  js/                   # Scripts and bundled libraries
-  vendor/               # Self-hosted fonts, icons and page transitions
-deploy/                 # Tencent deployment configuration and instructions
+```sh
+node build.cjs
+python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
 
-Edit page content in `md/<section>.md`; shared text is in `md/config.yml`.
-Use `### YYYY-MM-DD` headings for dates on all section timelines; month-only
-dates such as `### 2026.06` are also supported.
-Project images and videos show an English loading indicator until ready,
-or an error message if the resource cannot be loaded.
-Internal navigation preloads the five section pages and their Markdown text
-in memory. Sidebar selection responds on click; the current content stays
-visible while a destination loads. Reload the browser to fetch published edits.
-Section URLs use `/pages/<section>/`; the homepage stays at `/`.
-Use root-relative asset paths such as `/assets/photos/photo.jpeg` and
-`/assets/media/yolo26.mp4` so links work from every section page.
+Open [the local homepage](http://127.0.0.1:8000/). Rebuild after editing.
+Serve only `dist/`. GitHub Pages and the [Tencent deployment script](deploy/README.md)
+both run the build automatically. The Tencent server itself needs no Node runtime.
 
-To preview locally, run `python3 -m http.server 8000` from the repository root
-and open [the homepage](http://localhost:8000/).
+## Content
 
-Tencent hosting and update instructions are in [deploy/README.md](deploy/README.md).
-GitHub can remain the source repository when the site is hosted on Tencent.
+- Edit `md/<section>.md` and `md/config.yml`. The build renders these trusted
+  inputs into `layout.html` for the homepage and four `/pages/<section>/` routes.
+- Use level-three date headings such as `### 2026.06` on timelines.
+- Inline math (`$x^2$`, `\(x\)`) and display math (`$$x^2$$`, `\[x\]`)
+  trigger the local MathJax loader only on the relevant pages. Code spans
+  and fenced code do not trigger it.
+- Use root-relative URLs. For project entries, put the image or video
+  in the list item alongside its description, for example:
 
-## Adding project media
+```md
+- ![Project photo](/assets/photos/example.webp) **Title**\
+  Description.
 
-insert photos:
-
-```
-- ![proj_name](/assets/photos/example.jpg) **proj_title**\
-  project description. 
+- <video src="/assets/media/example.mp4"></video> **Title**\
+  Description.
 ```
 
-insert vedios:
+## Assets
 
+Edit source files, never fingerprinted files in `dist/`. Keep the stable
+`assets/pdf/cv_en.pdf` URL when updating the CV. The avatar and favicon
+are checked-in derivatives. To regenerate them from the originals, use:
+
+```sh
+ffmpeg -i assets/photos/photo.jpeg -vf scale=480:-2:flags=lanczos -frames:v 1 -c:v libwebp -quality 85 -compression_level 6 assets/photos/avatar.webp
+ffmpeg -i assets/hat.ico -vf scale=64:64:flags=lanczos -frames:v 1 assets/hat.png
 ```
-- <video src="/assets/media/example.mp4"></video> **proj_title**\
-  project description. 
-```
+
+The original TTFs and upstream license information stay in the source tree.
+The browser uses WOFF2 files only for text. To convert an updated font,
+run `python -m fontTools.ttLib.woff2 compress -o name.woff2 name.ttf`
+with FontTools and Brotli installed. Keep the matching URL in
+`static/vendor/fonts/fonts.css`. The build fingerprints CSS after resolving
+font URLs, so changes propagate to the HTML links.
