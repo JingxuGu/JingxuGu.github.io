@@ -1,7 +1,11 @@
-### 2026.3
+### 2026
 
-**Top 8**, RoboMaster RMUL (Jiangsu Station)
+5th Place, Nanjing University EL Algorithm Competition
 
-### 2023.3
+### 2026.03
 
-**2nd Prize**, National Olympiad in Informatics Sprint Test
+Top 8, RoboMaster University League, Jiangsu Regional
+
+### 2023.03
+
+Second Prize, NOI Spring Test
